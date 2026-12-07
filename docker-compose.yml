@@ -67,10 +67,7 @@ services:
       - GENERIC_TIMEZONE=${TZ:-America/New_York}
       # MCP server for OpenClaw integration
       - N8N_MCP_SERVER_ENABLED=${N8N_MCP_SERVER_ENABLED:-true}
-      # Authentication — REQUIRED for any non-localhost deployment
-      - N8N_BASIC_AUTH_ACTIVE=${N8N_BASIC_AUTH_ACTIVE:-true}
-      - N8N_BASIC_AUTH_USER=${N8N_BASIC_AUTH_USER:-admin}
-      - N8N_BASIC_AUTH_PASSWORD=${N8N_BASIC_AUTH_PASSWORD}
+      # Login: n8n 1.0+ has no basic auth. You create the owner account on first open.
     volumes:
       - n8n_data:/home/node/.n8n
     depends_on:
@@ -96,7 +93,6 @@ services:
     environment:
       - OPENCLAW_GATEWAY_TOKEN=${OPENCLAW_GATEWAY_TOKEN}
       - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
-      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
       - SLACK_BOT_TOKEN=${SLACK_BOT_TOKEN:-}
       - SLACK_APP_TOKEN=${SLACK_APP_TOKEN:-}
       - TZ=${TZ:-America/New_York}
