@@ -9,7 +9,7 @@
 #   1. docker compose up -d (all services running)
 #   2. N8N_API_KEY set in .env (generate in n8n: Settings → API → Create API Key)
 #
-# This script is NOT idempotent — running it twice will create duplicate workflows.
+# This script is NOT idempotent - running it twice will create duplicate workflows.
 # Check n8n UI first if you've already run it.
 
 set -euo pipefail

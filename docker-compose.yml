@@ -1,4 +1,4 @@
-# openclaw-n8n-stack — Docker Compose stack
+# openclaw-n8n-stack - Docker Compose stack
 # OpenClaw (AI agent gateway) + n8n (workflow automation) + PostgreSQL
 #
 # Usage:
@@ -20,7 +20,7 @@ networks:
 
 services:
 
-  # ── PostgreSQL — n8n persistence ──────────────────────────────────────
+  # ── PostgreSQL - n8n persistence ──────────────────────────────────────
   postgres:
     image: postgres:16-alpine
     restart: unless-stopped
@@ -37,17 +37,17 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
-    # NOTE: No ports exposed — Postgres is only reachable within the Docker network.
+    # NOTE: No ports exposed - Postgres is only reachable within the Docker network.
     # This is intentional for security.
 
-  # ── n8n — Workflow automation engine ──────────────────────────────────
+  # ── n8n - Workflow automation engine ──────────────────────────────────
   n8n:
     image: n8nio/n8n:latest
     restart: unless-stopped
     networks:
       - stack
     ports:
-      # Bind to localhost only — not exposed to external network.
+      # Bind to localhost only - not exposed to external network.
       # For production behind a reverse proxy, change to 0.0.0.0 and add auth.
       - "127.0.0.1:${N8N_PORT:-5678}:5678"
     environment:
@@ -80,7 +80,7 @@ services:
       retries: 3
       start_period: 30s
 
-  # ── OpenClaw — AI agent gateway ──────────────────────────────────────
+  # ── OpenClaw - AI agent gateway ──────────────────────────────────────
   openclaw-gateway:
     image: ghcr.io/openclaw/openclaw:latest
     restart: unless-stopped
@@ -88,7 +88,7 @@ services:
     networks:
       - stack
     ports:
-      # Bind to localhost only — use a reverse proxy (nginx/Caddy) for external access
+      # Bind to localhost only - use a reverse proxy (nginx/Caddy) for external access
       - "127.0.0.1:${OPENCLAW_PORT:-18789}:18789"
     environment:
       - OPENCLAW_GATEWAY_TOKEN=${OPENCLAW_GATEWAY_TOKEN}

@@ -50,7 +50,7 @@
         "id": "ops-agent",
         "displayName": "Ops Specialist",
         "model": "openrouter/anthropic/claude-sonnet-4-20250514",
-        "systemPrompt": "You are an operations specialist. Execute workflows via n8n MCP tools and return structured results. Never make assumptions — ask for clarification if inputs are ambiguous.",
+        "systemPrompt": "You are an operations specialist. Execute workflows via n8n MCP tools and return structured results. Never make assumptions - ask for clarification if inputs are ambiguous.",
         "tools": {
           "allow": ["read", "exec"],
           "exec": {

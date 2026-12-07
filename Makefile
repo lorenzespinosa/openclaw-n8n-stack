@@ -1,4 +1,4 @@
-# openclaw-n8n-stack — helper commands
+# openclaw-n8n-stack - helper commands
 # Thin wrappers around `docker compose`. Run `make help` for the list.
 
 .DEFAULT_GOAL := help
