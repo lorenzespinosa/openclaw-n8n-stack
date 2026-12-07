@@ -40,7 +40,7 @@ fi
 
 # ── Check n8n is reachable ──
 echo "Checking n8n at $N8N_URL..."
-HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$N8N_URL/healthz" 2>/dev/null || echo "000")
+HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$N8N_URL/healthz" 2>/dev/null || true)  # curl already prints 000 on failure
 
 if [ "$HTTP_STATUS" != "200" ]; then
   echo "ERROR: n8n is not reachable at $N8N_URL (HTTP $HTTP_STATUS)"
@@ -67,7 +67,7 @@ for file in "$WORKFLOW_DIR"/*.json; do
     -d @"$file" 2>/dev/null)
 
   http_code=$(echo "$response" | tail -1)
-  body=$(echo "$response" | head -n -1)
+  body=$(echo "$response" | sed '$d')  # drop the status line; BSD head has no -n -1
 
   if [ "$http_code" = "200" ] || [ "$http_code" = "201" ]; then
     echo "OK"
