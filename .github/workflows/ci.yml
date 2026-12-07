@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      # Node runs the Code node logic in test/test_workflows.py
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - name: Install test tools
+        run: python -m pip install pytest pyyaml
+
+      - name: Validate the stack files
+        run: python scripts/validate_stack.py --repo .
+
+      - name: Validate the compose file with Docker
+        run: docker compose --env-file .env.example config -q
+
+      - name: Check the shell script
+        run: shellcheck scripts/init-workflows.sh
+
+      - name: Run tests
+        run: python -m pytest test/ -v
