@@ -265,4 +265,4 @@ docker compose up -d     # Fresh start
 
 I'm Lorenz Espinosa, an IT systems and automation consultant. This repository is public example material, not a record of client systems or results.
 
-For a general inquiry, please leave out client names, records and confidential details: [Email](mailto:renzespinosa13@gmail.com) · [Portfolio](https://lorenzespinosa.github.io/) · [LinkedIn](https://www.linkedin.com/in/lorenz-leslie-espinosa/).
+For a general inquiry, please leave out client names, records and confidential details: [Email](mailto:renzespinosa13@gmail.com) · [Portfolio](https://lorenzespinosa.com/) · [LinkedIn](https://www.linkedin.com/in/lorenz-leslie-espinosa/).
